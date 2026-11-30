@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Page d'entrée EN : elle donne aux réseaux sociaux (qui n'exécutent pas le JavaScript)
+    un aperçu dans la bonne langue, puis envoie le visiteur vers ../?lang=en (paramètres et #ancre gardés).
+    Lien à partager : https://edu-fpar.github.io/star-nav/en/
+  -->
+  <title>Star Nav — fly your rocket with gravity</title>
+  <link rel="canonical" href="https://edu-fpar.github.io/star-nav/en/">
+  <link rel="alternate" hreflang="fr" href="https://edu-fpar.github.io/star-nav/">
+  <link rel="alternate" hreflang="en" href="https://edu-fpar.github.io/star-nav/en/">
+  <link rel="alternate" hreflang="es" href="https://edu-fpar.github.io/star-nav/es/">
+  <meta name="description" content="A 3D game for kids: try, watch, adjust. 31 levels to understand orbits without any maths. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Star Nav">
+  <meta property="og:title" content="Star Nav — fly your rocket with gravity">
+  <meta property="og:description" content="A 3D game for kids: try, watch, adjust. 31 levels to understand orbits without any maths. Free, no sign-up.">
+  <meta property="og:url" content="https://edu-fpar.github.io/star-nav/en/">
+  <meta property="og:image" content="https://edu-fpar.github.io/star-nav/screenshots/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A rocket swings behind a giant planet and gets flung towards a distant station">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Star Nav — fly your rocket with gravity">
+  <meta name="twitter:description" content="A 3D game for kids: try, watch, adjust. 31 levels to understand orbits without any maths. Free, no sign-up.">
+  <meta name="twitter:image" content="https://edu-fpar.github.io/star-nav/screenshots/og-image.png">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search); q.set('lang', 'en');
+      location.replace('../?' + q.toString() + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="../?lang=en">Open Star Nav</a></p>
+</body>
+</html>
