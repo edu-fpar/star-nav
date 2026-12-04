@@ -116,6 +116,24 @@
     <p class="intro" data-i>Ici, pas de calcul : tu <b>essaies</b>, tu <b>regardes</b> ce qui se passe, et tu <b>ajustes</b>. Ta trajectoire ratée reste dessinée en pointillés fantômes pour t'aider à corriger la suivante.</p>
     <div id="levelList"></div>
     <p class="tip" data-i>Astuce : fais glisser l'écran pour tourner autour de la scène, molette pour zoomer. Barre d'espace = LANCER.</p>
+    <p class="teacher"><button id="btnExport" class="chip hidden" data-i>📦 Pour les profs : exporter pour Moodle (SCORM)</button></p>
+  </div>
+</div>
+
+<div id="exportBox" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="card">
+    <h2 id="exportTitle" data-i>📦 Exporter pour Moodle (SCORM)</h2>
+    <p data-i>Le paquet (.zip) se dépose dans Moodle ou une autre plateforme : <b>Ajouter une activité → Paquetage SCORM</b>. La plateforme garde la progression et le score de chaque élève.</p>
+    <label class="exportOpt"><input type="radio" name="exportKind" value="all" checked> <span data-i><b>Toute l'appli</b> : le score est le pourcentage de niveaux réussis.</span></label>
+    <div id="exportSeuilRow" class="exportSub"><span data-i>Terminé quand l'élève a réussi</span> <input id="exportSeuil" type="number" min="1" max="100" value="100"> <span data-i>% des niveaux</span></div>
+    <label class="exportOpt"><input type="radio" name="exportKind" value="exo"> <span data-i><b>Un seul exercice</b> : l'élève ne voit que ce niveau ; il est réussi dès qu'il l'atteint (note selon les étoiles).</span></label>
+    <div id="exportLevelRow" class="exportSub"><select id="exportLevel"></select></div>
+    <p class="tip" data-i>Le paquet est dans la langue affichée en ce moment. Un niveau que tu as ajouté au jeu part aussi dans le paquet.</p>
+    <p id="exportMsg" class="exportMsg"></p>
+    <div class="row">
+      <button id="exportClose" class="chip" data-i>Fermer</button>
+      <button id="exportGo" class="launch small" data-i>Télécharger le paquet</button>
+    </div>
   </div>
 </div>
 
@@ -143,6 +161,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n.es.js"></script>
+<script src="scorm.js"></script>
 <script src="game.js"></script>
+<script src="scorm-export.js"></script>
 </body>
 </html>

@@ -123,6 +123,21 @@ input[type=range].push{background:linear-gradient(90deg,#3d7bff 0%,#3a4566 50%,#
 .lvl .t{font-weight:600;font-size:17px}
 .lvl .d{color:var(--muted);font-size:14px}
 .lvl .done{margin-left:auto;color:var(--good);font-size:20px}
+/* export SCORM (profs) et jeu ouvert dans Moodle */
+.teacher{margin:10px 0 0;text-align:center}
+#btnExport{font-size:14px;opacity:.85}
+#exportBox h2{margin:0 0 8px;color:var(--accent)}
+.exportOpt{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;line-height:1.4;cursor:pointer}
+.exportOpt input{margin-top:4px}
+.exportSub{margin:4px 0 0 28px;color:var(--muted);font-size:15px}
+.exportSub.dim{opacity:.45}
+.exportSub input,.exportSub select{background:#1a2350;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit}
+.exportSub input{width:64px}
+.exportSub select{max-width:100%}
+.exportMsg{min-height:1.4em;font-size:15px!important}
+.exportMsg.good{color:var(--good)} .exportMsg.bad{color:#ff8a7a}
+body.scorm #btnShare,body.scorm #btnExport{display:none}
+body.scormExo #btnMenu,body.scormExo #menu{display:none}
 .bravo{font-size:36px;font-weight:700;color:var(--good);text-align:center}
 #winStars{text-align:center;font-size:30px;letter-spacing:4px;min-height:4px}
 #winSub{text-align:center;color:var(--muted);margin:4px 0}

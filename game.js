@@ -29,6 +29,7 @@ function langFromUrl(u) {
 }
 function detectLang() {
   const u = langFromUrl(location.hash + ' ' + location.search); if (u) return u;
+  const pq = window.STARNAV_PAQUET; if (pq && LANGS.includes(pq.lang)) return pq.lang;   // paquet SCORM exporté dans une langue
   try { const s = JSON.parse(localStorage.getItem('starnav.lang')); if (LANGS.includes(s)) return s; } catch (e) { /* rien */ }
   const n = (navigator.language || 'fr').slice(0, 2).toLowerCase();
   return LANGS.includes(n) ? n : 'en';
@@ -241,8 +242,17 @@ const LEVELS = [
 LEVELS[0].part = 'Partie 1 — Les bases';
 LEVELS.forEach(L => { if (!L.control) L.control = L.timing ? 'timing' : 'power'; });
 LEVELS[2].keepSim = true; LEVELS[2].stars = true;
+/* Identifiant fixe de chaque niveau : sert à garder la progression (navigateur ou plateforme SCORM)
+   même si on ajoute, retire ou déplace des niveaux. Par défaut, il est tiré du titre français ;
+   un niveau peut donner le sien avec  id: 'mon-niveau'. */
+const slug = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+{ const seen = new Set();
+  LEVELS.forEach(L => { let id = slug(L.id || L.title) || 'niveau'; const b = id; for (let n = 2; seen.has(id); n++) id = `${b}-${n}`; seen.add(id); L.id = id; }); }
+const LEVEL_IDS = LEVELS.map(L => L.id);
 // texte d'un niveau dans la langue choisie (titre, mission, découverte, indice, curseurs…)
+// Un niveau peut porter ses propres traductions : en: { title, short, mission, … }, es: { … } (prioritaires).
 function lt(L, k) {
+  if (L[LANG] && typeof L[LANG] === 'object' && L[LANG][k] != null) return L[LANG][k];
   if (DICT[LANG]) { const e = DICT[LANG].levels[LEVELS.indexOf(L)]; if (e && e[k] != null) return e[k]; }
   return L[k];
 }
@@ -254,6 +264,23 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('starnav.' + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('starnav.' + k, JSON.stringify(v)); } catch (e) { /* rien */ } },
 };
+
+/* ------------------------------------------------------------------ progression
+   Hors plateforme : dans le navigateur (clé « reussis » : id du niveau -> étoiles).
+   Dans Moodle (SCORM, voir scorm.js) : sur la plateforme seulement, pour que deux élèves
+   sur le même poste ne partagent pas leur progression. */
+const SC = window.STARNAV_SCORM || { active: false };
+const EXO = SC.active && SC.exo ? LEVEL_IDS.indexOf(slug(SC.exo)) : -1;   // paquet « un seul exercice »
+const progress = (() => {
+  if (SC.active) return { stars: i => SC.stars(LEVEL_IDS[i]), win(i, n) { SC.success(LEVEL_IDS[i], n, LEVEL_IDS); } };
+  let p = store.get('reussis');
+  if (!p) {                      // anciennes versions : progression rangée par numéro de niveau
+    p = {}; const old = store.get('done') || {};
+    Object.keys(old).forEach(k => { const L = LEVELS[+k]; if (L) p[L.id] = old[k]; });
+    store.set('reussis', p);
+  }
+  return { stars: i => p[LEVEL_IDS[i]] || 0, win(i, n) { p[LEVEL_IDS[i]] = Math.max(p[LEVEL_IDS[i]] || 0, n || 1); store.set('reussis', p); } };
+})();
 
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -908,7 +935,7 @@ function buildLevel(i) {
   GRAPH.setup();
   $('#mission').classList.remove('collapsed'); $('#graphBox').classList.remove('open');
   hideToast(); updateAttempts(); updateLaunchBtn();
-  store.set('level', i);
+  if (SC.active) SC.here(LEVEL_IDS[i]); else store.set('level', i);
   setLevelLink(i);
 }
 
@@ -1162,7 +1189,7 @@ function endAttempt(ok, msg, tone, color) {
   if (ok) {
     S.state = 'success';
     showToast(tr(msg), 'good');
-    const done = store.get('done') || {}; done[S.li] = Math.max(done[S.li] || 0, S.stars || 1); store.set('done', done);
+    progress.win(S.li, S.L.stars ? S.stars || 1 : 0);
     const run = S.run;
     setTimeout(() => { if (S.run === run && S.state === 'success') showWin(); }, 1500);
   } else {
@@ -2110,18 +2137,17 @@ function showWin() {
     euler: ' — sauras-tu y arriver avec encore moins de calculs ?', program: ' — sauras-tu écrire un programme encore plus court ?', pid: ' — sauras-tu la stabiliser encore plus vite ?' }[L.kind]);
   $('#winSub').textContent = ({ en: `Done in ${S.attempts} ${S.attempts > 1 ? 'tries' : 'try'}`, es: `Conseguido en ${S.attempts} intento${S.attempts > 1 ? 's' : ''}` }[LANG] || `Réussi en ${S.attempts} essai${S.attempts > 1 ? 's' : ''}`) + (L.stars && S.stars < 3 && more ? more : '');
   $('#winText').innerHTML = lt(L, 'discover');
-  $('#btnNext').classList.toggle('hidden', S.li >= LEVELS.length - 1);
+  $('#btnNext').classList.toggle('hidden', S.li >= LEVELS.length - 1 || EXO >= 0);
   $('#win').classList.remove('hidden');
 }
 
 function buildMenu() {
-  const done = store.get('done') || {};
   $('#levelList').innerHTML = '';
   LEVELS.forEach((L, i) => {
     if (L.part) { const h = document.createElement('div'); h.className = 'menuPart'; h.textContent = lt(L, 'part'); $('#levelList').appendChild(h); }
     const b = document.createElement('button'); b.className = 'lvl';
     b.innerHTML = `<span class="ic">${L.icon}</span><span><div class="t">${i + 1}. ${lt(L, 'title')}</div><div class="d">${lt(L, 'short')}</div></span>` +
-      (done[i] ? `<span class="done">✔</span>` : '');
+      (progress.stars(i) ? `<span class="done">✔</span>` : '');
     b.onclick = () => { $('#menu').classList.add('hidden'); buildLevel(i); };
     $('#levelList').appendChild(b);
   });
@@ -2156,7 +2182,7 @@ $('#langList').addEventListener('keydown', e => {
 });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#langBox')) toggleLangList(false); });
 window.addEventListener('hashchange', () => {
-  const n = levelFromUrl(); if (n == null) return;
+  const n = levelFromUrl(); if (n == null || EXO >= 0) return;
   const want = langFromUrl(location.hash) || LANG, langChanged = want !== LANG;
   if (langChanged) { LANG = want; store.set('lang', want); applyStaticLang(); buildMenu(); }
   if (n !== S.li || langChanged) { $('#menu').classList.add('hidden'); $('#win').classList.add('hidden'); buildLevel(n); }
@@ -2379,11 +2405,19 @@ function advance(dtReal) {
 
 /* ------------------------------------------------------------------ démarrage */
 resize(); applyStaticLang(); updatePowerWord(); buildMenu();
-const fromUrl = levelFromUrl();
-if (fromUrl != null) $('#menu').classList.add('hidden');
-const startLevel = fromUrl != null ? fromUrl : Math.min(LEVELS.length - 1, Math.max(0, store.get('level') || 0));
+if (SC.active) {                 // dans Moodle : pas de lien de partage ni d'export ; un exercice seul n'a pas de menu
+  document.body.classList.add('scorm');
+  if (EXO >= 0) document.body.classList.add('scormExo');
+}
+const fromUrl = EXO >= 0 ? EXO : levelFromUrl();
+const lastLevel = SC.active ? LEVEL_IDS.indexOf(SC.location) : store.get('level');
+if (fromUrl != null || (SC.active && lastLevel >= 0)) $('#menu').classList.add('hidden');
+const startLevel = fromUrl != null ? fromUrl : Math.min(LEVELS.length - 1, Math.max(0, lastLevel || 0));
 buildLevel(startLevel);
 requestAnimationFrame(frame);
+
+// pour l'export SCORM (scorm-export.js)
+window.STARNAV_APP = { LEVELS, tr, lt, lang: () => LANG, current: () => S.li };
 
 // petit accès pour les tests : window.__starnav
 window.__starnav = { S, LEVELS, buildLevel, launch,

@@ -139,11 +139,28 @@ There is nothing to build or install: it's a static site.
 | `game.js` | Physics, levels, 3D scene, graphs |
 | `i18n.js` | English translation (French sentence → English sentence, plus level texts) |
 | `i18n.es.js` | Spanish translation (same structure) |
+| `scorm.js` | Progress tracking in Moodle or another learning platform (SCORM 1.2); does nothing outside a platform |
+| `scorm-export.js` | Export button: builds the SCORM package (.zip) in the browser |
 | `screenshots/` | Images used in these READMEs |
 
 **Editing a level.** Level texts and settings live in the `LEVELS` array at the top of `game.js`. The English and Spanish texts of each level are in `i18n.js` and `i18n.es.js`, in the same order.
 
+**Adding an exercise (by hand or with your AI).** Add an entry **at the end** of the `LEVELS` array in `game.js`, reusing an existing `kind` (copy a similar level and change its settings and texts). Give the level a fixed identifier, `id: 'my-exercise'`: it is what keeps students' progress, in the browser and in Moodle. Its English and Spanish texts can go in the level itself: `en: { title: '…', short: '…', mission: '…', discover: '…' }`, `es: { … }`. Putting the level at the end avoids shifting the translations in `i18n.js` and `i18n.es.js`, which follow the order of the levels. The export button then packages this level like the others.
+
 **Adding a translation.** French is written directly in `game.js`. `i18n.js` maps each French sentence to its English version, `i18n.es.js` to its Spanish version. When the game runs in English or Spanish, any sentence that hasn't been translated yet is shown in French and reported in the browser console (`[i18n] à traduire`).
+
+## Moodle and SCORM: tracking students' progress
+
+The **📦 For teachers: export for Moodle (SCORM)** button, at the bottom of the level list, builds a SCORM 1.2 package (.zip) to upload to Moodle (*Add an activity → SCORM package*) or another learning platform. Two forms:
+
+- **The whole app**: students can open every level; the score is the percentage of levels completed, and the activity is *completed* from the chosen threshold (100 % by default).
+- **A single exercise**: students only see this level (no menu, no next level); the activity is *passed* as soon as they succeed, graded by stars when the level gives them (1★ = 60, 2★ = 80, 3★ = 100).
+
+In the platform, progress (levels completed, stars, last level opened) is kept per student and restored at the next session, even on another computer; nothing is written to the browser, so two students on the same computer don't share their progress. The game reads no data about the student.
+
+- The package uses the language shown at export time; the 3D engine is copied into it, so it doesn't depend on an outside website.
+- Export needs the game to be served by a website (GitHub Pages or a local server), not opened by double-clicking `index.html`.
+- A level added in `game.js` (see *Adding an exercise* above) goes into the package too.
 
 ## License and citation
 

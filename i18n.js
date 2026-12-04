@@ -234,6 +234,21 @@ window.STARNAV_EN = {
     'Essai n°': 'Try #',
     '🔗 Lien copié ! Colle-le pour partager directement ce niveau.': '🔗 Link copied! Paste it to share this level directly.',
     'Copie ce lien :': 'Copy this link:',
+    // export SCORM (scorm-export.js)
+    "📦 Pour les profs : exporter pour Moodle (SCORM)": "📦 For teachers: export for Moodle (SCORM)",
+    "📦 Exporter pour Moodle (SCORM)": "📦 Export for Moodle (SCORM)",
+    "Le paquet (.zip) se dépose dans Moodle ou une autre plateforme : <b>Ajouter une activité → Paquetage SCORM</b>. La plateforme garde la progression et le score de chaque élève.": "Upload the package (.zip) to Moodle or another learning platform: <b>Add an activity → SCORM package</b>. The platform keeps each student's progress and score.",
+    "<b>Toute l'appli</b> : le score est le pourcentage de niveaux réussis.": "<b>The whole app</b>: the score is the percentage of levels completed.",
+    "Terminé quand l'élève a réussi": "Complete when the student has passed",
+    "% des niveaux": "% of the levels",
+    "<b>Un seul exercice</b> : l'élève ne voit que ce niveau ; il est réussi dès qu'il l'atteint (note selon les étoiles).": "<b>A single exercise</b>: the student only sees this level; it is passed as soon as they succeed (graded by stars).",
+    "Le paquet est dans la langue affichée en ce moment. Un niveau que tu as ajouté au jeu part aussi dans le paquet.": "The package uses the language currently shown. A level you have added to the game goes into the package too.",
+    "Fermer": "Close",
+    "Télécharger le paquet": "Download the package",
+    "L'export a besoin que le jeu soit ouvert depuis un site (par exemple edu-fpar.github.io/star-nav) ou un serveur local, pas en double-cliquant sur index.html.": "Export needs the game to be opened from a website (for example edu-fpar.github.io/star-nav) or a local server, not by double-clicking index.html.",
+    "Fabrication du paquet…": "Building the package…",
+    "✔ Paquet prêt :": "✔ Package ready:",
+    "Le paquet n'a pas pu être fabriqué : un fichier du jeu n'a pas pu être lu.": "The package could not be built: one of the game files could not be read.",
     'Partie 1 — Les bases': 'Part 1 — The basics',
 
     /* --- buttons and sliders --- */

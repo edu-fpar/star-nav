@@ -139,11 +139,28 @@ Il n'y a rien à compiler ni à installer : c'est un site statique.
 | `game.js` | Physique, niveaux, scène 3D, graphiques |
 | `i18n.js` | Traduction anglaise (phrase française → phrase anglaise, et textes des niveaux) |
 | `i18n.es.js` | Traduction espagnole (même structure) |
+| `scorm.js` | Suivi de la progression dans Moodle ou une autre plateforme (SCORM 1.2) ; ne fait rien hors plateforme |
+| `scorm-export.js` | Bouton d'export : fabrique le paquet SCORM (.zip) dans le navigateur |
 | `screenshots/` | Images utilisées dans ces README |
 
 **Modifier un niveau.** Les textes et réglages des niveaux sont dans le tableau `LEVELS`, en haut de `game.js`. Les textes anglais et espagnols de chaque niveau sont dans `i18n.js` et `i18n.es.js`, dans le même ordre.
 
+**Ajouter un exercice (à la main ou avec son IA).** Ajouter une entrée **à la fin** du tableau `LEVELS` de `game.js`, en reprenant un `kind` existant (copier un niveau proche et changer ses réglages et ses textes). Donner au niveau un identifiant fixe, `id: 'mon-exercice'` : c'est lui qui retient la progression des élèves, dans le navigateur comme dans Moodle. Ses textes anglais et espagnols peuvent aller dans le niveau lui-même : `en: { title: '…', short: '…', mission: '…', discover: '…' }`, `es: { … }`. Mettre le niveau à la fin évite de décaler les traductions de `i18n.js` et `i18n.es.js`, rangées dans l'ordre des niveaux. Le bouton d'export emballe ensuite ce niveau comme les autres.
+
 **Compléter la traduction.** Le français est écrit directement dans `game.js` ; `i18n.js` associe chaque phrase française à sa version anglaise, `i18n.es.js` à sa version espagnole. Quand le jeu tourne en anglais ou en espagnol, une phrase pas encore traduite s'affiche en français et est signalée dans la console du navigateur (`[i18n] à traduire`).
+
+## Moodle et SCORM : suivre la progression des élèves
+
+Le bouton **📦 Pour les profs : exporter pour Moodle (SCORM)**, en bas de la liste des niveaux, fabrique un paquet SCORM 1.2 (.zip) à déposer dans Moodle (*Ajouter une activité → Paquetage SCORM*) ou dans une autre plateforme. Deux formes :
+
+- **Toute l'appli** : l'élève a accès à tous les niveaux ; le score est le pourcentage de niveaux réussis, et l'activité est *terminée* à partir du seuil choisi (100 % par défaut).
+- **Un seul exercice** : l'élève ne voit que ce niveau (pas de menu, pas de niveau suivant) ; l'activité est *réussie* dès qu'il l'atteint, avec une note selon les étoiles quand le niveau en donne (1★ = 60, 2★ = 80, 3★ = 100).
+
+Dans la plateforme, la progression (niveaux réussis, étoiles, dernier niveau ouvert) est gardée par élève et reprise à la session suivante, même sur un autre poste ; rien n'est écrit dans le navigateur, pour que deux élèves sur le même ordinateur ne partagent pas leur progression. Le jeu ne lit aucune donnée sur l'élève.
+
+- Le paquet est dans la langue affichée au moment de l'export ; le moteur 3D y est copié, pour ne pas dépendre d'un site extérieur.
+- L'export a besoin que le jeu soit servi par un site web (GitHub Pages ou serveur local), pas ouvert en double-cliquant sur `index.html`.
+- Un niveau ajouté dans `game.js` (voir *Ajouter un exercice* ci-dessus) part aussi dans le paquet.
 
 ## Licence et citation
 

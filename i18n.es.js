@@ -234,6 +234,21 @@ window.STARNAV_ES = {
     'Essai n°': 'Intento n.º',
     '🔗 Lien copié ! Colle-le pour partager directement ce niveau.': '🔗 ¡Enlace copiado! Pégalo para compartir directamente este nivel.',
     'Copie ce lien :': 'Copia este enlace:',
+    // export SCORM (scorm-export.js)
+    "📦 Pour les profs : exporter pour Moodle (SCORM)": "📦 Para docentes: exportar para Moodle (SCORM)",
+    "📦 Exporter pour Moodle (SCORM)": "📦 Exportar para Moodle (SCORM)",
+    "Le paquet (.zip) se dépose dans Moodle ou une autre plateforme : <b>Ajouter une activité → Paquetage SCORM</b>. La plateforme garde la progression et le score de chaque élève.": "El paquete (.zip) se sube a Moodle o a otra plataforma: <b>Añadir una actividad → Paquete SCORM</b>. La plataforma guarda el progreso y la nota de cada alumno.",
+    "<b>Toute l'appli</b> : le score est le pourcentage de niveaux réussis.": "<b>Toda la aplicación</b>: la nota es el porcentaje de niveles superados.",
+    "Terminé quand l'élève a réussi": "Terminado cuando el alumno ha superado el",
+    "% des niveaux": "% de los niveles",
+    "<b>Un seul exercice</b> : l'élève ne voit que ce niveau ; il est réussi dès qu'il l'atteint (note selon les étoiles).": "<b>Un solo ejercicio</b>: el alumno solo ve este nivel; queda superado en cuanto lo consigue (nota según las estrellas).",
+    "Le paquet est dans la langue affichée en ce moment. Un niveau que tu as ajouté au jeu part aussi dans le paquet.": "El paquete está en el idioma que se muestra ahora. Un nivel que hayas añadido al juego también va en el paquete.",
+    "Fermer": "Cerrar",
+    "Télécharger le paquet": "Descargar el paquete",
+    "L'export a besoin que le jeu soit ouvert depuis un site (par exemple edu-fpar.github.io/star-nav) ou un serveur local, pas en double-cliquant sur index.html.": "La exportación necesita que el juego se abra desde un sitio web (por ejemplo edu-fpar.github.io/star-nav) o un servidor local, no haciendo doble clic en index.html.",
+    "Fabrication du paquet…": "Creando el paquete…",
+    "✔ Paquet prêt :": "✔ Paquete listo:",
+    "Le paquet n'a pas pu être fabriqué : un fichier du jeu n'a pas pu être lu.": "No se ha podido crear el paquete: no se ha podido leer un archivo del juego.",
     'Partie 1 — Les bases': 'Parte 1 — Lo básico',
 
     /* --- botones y cursores --- */
